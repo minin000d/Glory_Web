@@ -1,0 +1,127 @@
+{% extends 'salon/base.html' %}
+
+{% load static %}
+
+{% block title %}Glory{% endblock title %}
+<link href="{% static 'css/home.css' %}" rel="stylesheet">
+{% block header %}
+<div class="container-fluid">
+    <div class="row my-2 ">
+        <div class="col-12 text-center" style="background-color: #7FFF00;">
+            <h1>Glory</h1>
+            {% if people > 1 %}
+            <p>
+                Записано на процедуры: {{ people }} человек
+            </p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock header %}
+{% block sidebar %}
+<link href="{% static 'css/home.css' %}" rel="stylesheet">
+<div class="container-fluid">
+    <div class="row my-2">
+        <div class="col-9 text-start">
+            <table>
+                <tbody>
+                {% for avatar in avatars %}
+                <tr>
+                    <td>
+                       <img  src="{{ avatar.avatar.url }}" alt="avatar" width="200" height="200" class="circle">
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+
+             <h3>Аватарка мастера</h3>
+           <nav>
+               <p>
+                  <a href="{% url 'shape' %}">Процедуры</a>
+               </p>
+           </nav>
+        </div>
+    </div>
+</div>
+<div class="container-fluid">
+    <div class="row text-start mx-2 ">
+        <h2>Стоимость процедур</h2>
+        <div class="col-10 text-start mx-2 bg-info border border-5 border-info">
+            <!--Аккардион-->
+            <div class="accordion" id="accordionExample"><!--Класс Аккордеона-->
+               <div class="accordion-item">
+                   {% for tab in tabs %}
+                   <h2 class="accordion-header" id="headingOne{{ forloop.counter }}">
+                       <button class="accordion-button bg-info bg-opacity-50" type="button"
+                              data-bs-toggle="collapse"
+                              data-bs-target="#collapseOne{{ forloop.counter }}"
+                              aria-expanded="true" aria-controls="collapseOne">
+                              {{ tab.title }}
+                       </button>
+                   </h2>
+                   <div id="collapseOne{{ forloop.counter }}"
+                        class="accordion-collapse collapse"
+                        aria-labelledby="headingOne{{ forloop.counter }}"
+                        data-bs-parent="#accordionExample">
+                       <div class="accordion-body">
+                          <strong></strong>
+                          {{ tab.text }}
+                       </div>
+                   </div>
+                   {% endfor %}
+               </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock sidebar %}
+{% block content %}
+    <!--Карусель-->
+<div class="container-fluid">
+     <div class="row text-center mx-2">
+       <div id="carouselExampleControls" class="carousel slide"
+           data-bs-ride="carousel">
+           <!--Слайд карусели-->
+           <div class="carousel-inner">
+               {% for image in images %}
+               <div class="carousel-item{% if forloop.first %} active{% endif %}">
+                 <!--Изображение-->
+                   <img src="{{ image.image.url }}"
+                        style="height: 400px;" class="d-block w-100" alt="image">
+               </div>
+               {% endfor %}
+           </div>
+           <button class="carousel-control-prev"
+                  type="button"
+                  data-bs-target="#carouselExampelControls"
+                  data-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Предыдущий</span>
+           </button>
+           <button class="carousel-control-next" type="button"
+                   data-bs-target="#carouselExampleControls"
+                   data-slide="next">
+                   <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                   <span class="visually-hidden">Следующий</span>
+           </button>
+       </div>
+     </div>
+   </div>
+   <!--Конец карусели-->
+<div class="container-fluid">
+    <div class="row my-2>">
+        <div class="col-12 text-center">
+             <h2>Работы Мастера</h2>
+             <h3>Наращивание Ресниц</h3>
+                    <p>Здесь вы можите записатся <br>
+                        на процедуры,<br>
+                      и можите ознокомится <br>
+                        с работами мастера, <br>
+                        и стоимостью процедур<br>
+                    </p>
+                     <p>Номер телефона:+37525 9141108:life Бобруйск</p>
+        </div>
+    </div>
+</div>
+{% endblock content %}

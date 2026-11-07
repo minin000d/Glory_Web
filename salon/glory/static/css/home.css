@@ -1,0 +1,79 @@
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Island+Moments&family=Kristi&family=Lobster&family=Pattaya&display=swap" rel="stylesheet">
+@import url(//fonts.googleapis.com/css2?family=Great+Vibes&family=Island+Moments&family=Kristi&family=Lobster&family=Pattaya&display=swap);
+
+body {
+    background-color: #000;
+}
+
+h1, h2, h3, th {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 3.2em;
+  color: #616161;
+}
+
+
+th {
+  font-family: "Great Vibes", cursive;
+  font-weight: 100;
+  font-style: normal;
+  font-size: 1.8em;
+  color: #616161;
+}
+
+
+p, td, h6 {
+  font-family: "Lobster", cursive, sans-serif;
+  font-weight: 100;
+  font-style: normal;
+  font-size: 1.2em;
+  color: #616161;
+}
+
+
+ {
+   font-family: "Lobster", sans-serif;
+   font-weight: 400;
+   font-style: normal;
+   font-size: 1.2em;
+   color: #616161;
+}
+
+
+img.circle {
+      width: 200;
+      height: 200;
+      border-radius: 50%;
+      border: 5px solid #00FA9A;
+}
+
+.lobster-regular {
+  font-family: "Lobster", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.island-moments-regular {
+  font-family: "Island Moments", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.pattaya-regular {
+  font-family: "Pattaya", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.kristi-regular {
+  font-family: "Kristi", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.great-vibes-regular {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-style: normal;
+}

@@ -1,0 +1,50 @@
+{% extends 'salon/base.html' %}
+
+{% block sidebar %}
+<div class="container-fluid">
+    <div class="row my-2">
+        <div class="col-9 text-start">
+              <p>
+                Уважаемый пользователь <br>
+                передтем как произвести  запись<br>
+                убедительная просьба,<br>
+                убедитесь в том чтобы,<br>
+                время и день на которое<br>
+                вы хотите записаться<br>
+                была незанета<br>
+            </p>
+            <nav>
+                <p>
+                   <a href="{% url 'home' %}">Главная</a>
+                </p>
+            </nav>
+            <nav>
+                <p>
+                    <a href="{% url 'shape' %}">
+                       <input type="submit" value="Назад">
+                    </a>
+                </p>
+            </nav>
+        </div>
+    </div>
+</div>
+{% endblock sidebar %}
+{% block content %}
+<div class="container-fluid">
+    <div class="row my-2">
+        <div class="col-12 text-center">
+           <h1><strong>Запись на процедуры</strong></h1>
+           <form method="post" enctype="multipart/form-data">
+               {% csrf_token %}
+               <table class="table text-center">
+                    {{ form.as_p }}
+               </table>
+               <p>
+                  <input type="submit" value="Записаться">
+               </p>
+           </form>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
